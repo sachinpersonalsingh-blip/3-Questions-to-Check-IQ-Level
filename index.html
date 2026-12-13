@@ -94,7 +94,7 @@
             </div>
 
             <div class="pt-4">
-                <button onclick="startQuiz()" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-lg shadow-lg shadow-indigo-600/30 transition-all cursor-pointer">
+                <button type="button" onclick="startQuiz()" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-lg shadow-lg shadow-indigo-600/30 transition-all cursor-pointer">
                     Start the Challenge
                 </button>
             </div>
@@ -135,7 +135,7 @@
             <!-- Navigation Footer -->
             <div class="pt-2 flex items-center justify-between border-t border-slate-800">
                 <span id="timer-display" class="text-xs text-slate-400 font-mono">Time: 0s</span>
-                <button id="next-btn" onclick="handleNext()" disabled class="px-6 py-3 rounded-xl bg-indigo-600 disabled:bg-slate-800 disabled:text-slate-500 hover:bg-indigo-500 text-white font-semibold text-sm transition-all cursor-pointer disabled:cursor-not-allowed">
+                <button type="button" id="next-btn" onclick="handleNext()" disabled class="px-6 py-3 rounded-xl bg-indigo-600 disabled:bg-slate-800 disabled:text-slate-500 hover:bg-indigo-500 text-white font-semibold text-sm transition-all cursor-pointer disabled:cursor-not-allowed">
                     Next Question →
                 </button>
             </div>
@@ -173,38 +173,56 @@
                 </div>
             </div>
 
+            <!-- Featured Store Advertisement Card (AnvikaE on Meesho) -->
+            <div class="text-left p-4 rounded-2xl bg-gradient-to-r from-pink-500/15 via-purple-500/15 to-indigo-500/15 border border-pink-400/35 space-y-3">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold uppercase tracking-wider text-pink-300">Shop Our Featured Collection</span>
+                    <span class="text-[11px] px-2 py-0.5 rounded-full bg-pink-500/20 text-pink-200 border border-pink-400/30">Meesho Store</span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                    Smart minds love great deals! Explore trending products and exclusive collections at <strong class="text-white">AnvikaE on Meesho</strong>.
+                </p>
+                <div class="pt-1">
+                    <a href="https://www.meesho.com/AnvikaE?ms=2" target="_blank" rel="noopener noreferrer" class="block w-full text-center px-4 py-3 rounded-xl bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-400 hover:to-purple-500 text-white font-bold text-xs sm:text-sm shadow-lg shadow-pink-600/25 transition-all">
+                        Visit AnvikaE Store on Meesho ↗
+                    </a>
+                </div>
+            </div>
+
             <!-- Action Buttons -->
-            <div class="flex flex-col sm:flex-row gap-3 pt-2">
-                <button onclick="copyResult()" id="copy-btn" class="flex-1 px-5 py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-sm border border-slate-700 transition-all cursor-pointer">
-                    Copy IQ Result
+            <div class="space-y-3 pt-2">
+                <button type="button" onclick="shareOnWhatsApp()" class="w-full px-5 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm shadow-lg shadow-emerald-600/25 transition-all cursor-pointer flex items-center justify-center gap-2">
+                    <span>Challenge a Friend on WhatsApp</span>
                 </button>
-                <button onclick="startQuiz()" class="flex-1 px-5 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm shadow-lg shadow-indigo-600/25 transition-all cursor-pointer">
-                    Retake with New Questions
-                </button>
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <button type="button" onclick="copyResult()" id="copy-btn" class="flex-1 px-5 py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-sm border border-slate-700 transition-all cursor-pointer">
+                        Copy IQ Result
+                    </button>
+                    <button type="button" onclick="startQuiz()" class="flex-1 px-5 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm shadow-lg shadow-indigo-600/25 transition-all cursor-pointer">
+                        Retake with New Questions
+                    </button>
+                </div>
             </div>
         </section>
 
     </main>
 
     <script>
-        /**
-         * Pool of IQ Questions covering Pattern Recognition, Deductive Logic, and Spatial/Numerical Reasoning.
-         * Each run picks 3 randomized questions so users can retake the test.
-         */
+        // Curated Question Bank (Logic, Pattern, Numerical & Deductive Reasoning)
         const questionBank = [
             {
                 category: "Numerical Pattern",
-                question: "What number comes next in the sequence: 2, 6, 12, 20, 30, ___?",
-                options: ["36", "40", "42", "44"],
+                question: "Which number completes the sequence: 2, 6, 12, 20, 30, ___?",
+                options: ["38", "40", "42", "44"],
                 correctIndex: 2,
-                explanation: "The differences increase by 2 each time (+4, +6, +8, +10, +12), so 30 + 12 = 42."
+                explanation: "The differences increase by 2 each step (+4, +6, +8, +10, +12). 30 + 12 = 42."
             },
             {
                 category: "Deductive Logic",
                 question: "If all Bloops are Razzies and all Razzies are Lazzies, then all Bloops are definitely Lazzies.",
-                options: ["True", "False", "Only some Bloops", "Cannot be determined"],
+                options: ["True", "False", "Cannot be determined", "Only on weekdays"],
                 correctIndex: 0,
-                explanation: "By transitive syllogism, if A is inside B and B is inside C, A must be inside C."
+                explanation: "By transitive logic (A → B and B → C), every Bloop must also be a Lazzie."
             },
             {
                 category: "Mathematical Reasoning",
@@ -260,7 +278,7 @@
         // Application State
         let activeQuestions = [];
         let currentIndex = 0;
-        let userAnswers = []; // Stores selected index for each of the 3 questions
+        let userAnswers = [];
         let selectedOption = null;
         let startTime = 0;
         let timerInterval = null;
@@ -316,7 +334,6 @@
 
         /**
          * Renders the current question (1 of 3, 2 of 3, or 3 of 3).
-         * Notice: No IQ score is revealed until all 3 are submitted.
          */
         function renderQuestion() {
             const q = activeQuestions[currentIndex];
@@ -332,7 +349,7 @@
             // Animate container
             const qContainer = document.getElementById('question-container');
             qContainer.classList.remove('animate-fade-in');
-            void qContainer.offsetWidth; // trigger reflow
+            void qContainer.offsetWidth;
             qContainer.classList.add('animate-fade-in');
 
             // Populate Question Text
@@ -387,23 +404,19 @@
         function handleNext() {
             if (selectedOption === null) return;
 
-            // Record answer for current question
             userAnswers.push(selectedOption);
 
-            // Check if all 3 questions have been answered
             if (userAnswers.length < 3) {
                 currentIndex++;
                 renderQuestion();
             } else {
-                // All 3 questions complete: stop timer and reveal IQ level
                 clearInterval(timerInterval);
                 showFinalIQResult();
             }
         }
 
         /**
-         * Calculates IQ level based on accuracy across the 3 questions + response speed,
-         * and renders the unlocked results view.
+         * Calculates IQ level based on accuracy across the 3 questions + response speed.
          */
         function showFinalIQResult() {
             quizScreen.classList.add('hidden');
@@ -416,13 +429,11 @@
                 }
             });
 
-            // Calculate IQ Score (85 to 142 scale based on 3-question performance & speed)
             let baseIQ = 88;
             if (correctCount === 1) baseIQ = 102;
             if (correctCount === 2) baseIQ = 118;
             if (correctCount === 3) baseIQ = 132;
 
-            // Speed bonus for fast accurate reasoning (up to +10 points)
             let speedBonus = 0;
             if (correctCount > 0) {
                 if (elapsedSeconds <= 15) speedBonus = 10;
@@ -432,7 +443,6 @@
 
             finalCalculatedIQ = baseIQ + speedBonus;
 
-            // Determine Classification Tier & Percentile
             let tierTitle = "";
             let percentile = "";
             let description = "";
@@ -455,14 +465,12 @@
                 description = "A solid baseline! Logic puzzles often rely on spotting tricky wording—try another 3-question set to sharpen your score.";
             }
 
-            // Update Result UI
             document.getElementById('iq-score-value').textContent = finalCalculatedIQ;
             document.getElementById('iq-percentile').textContent = percentile;
             document.getElementById('iq-tier-title').textContent = tierTitle;
             document.getElementById('iq-description').textContent = description;
             document.getElementById('final-stats').textContent = `${correctCount}/3 Correct • ${elapsedSeconds}s`;
 
-            // Render Question-by-Question Review
             const reviewList = document.getElementById('review-list');
             reviewList.innerHTML = '';
 
@@ -491,11 +499,23 @@
         }
 
         /**
+         * Opens WhatsApp with a pre-filled challenge message including the live website link.
+         */
+        function shareOnWhatsApp() {
+            const tier = document.getElementById('iq-tier-title').textContent;
+            const pageUrl = window.location.href;
+            const message = `I just scored an estimated IQ of ${finalCalculatedIQ} (${tier}) in ${elapsedSeconds}s on this 3-Question IQ Challenge! Can you beat my score? Try it here: ${pageUrl}`;
+            const whatsappUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+        }
+
+        /**
          * Copies the final IQ result to clipboard using execCommand fallback for iframe compatibility.
          */
         function copyResult() {
             const tier = document.getElementById('iq-tier-title').textContent;
-            const shareText = `I just completed the 3-Question IQ Challenge and scored an estimated IQ of ${finalCalculatedIQ} (${tier}) in ${elapsedSeconds}s!`;
+            const pageUrl = window.location.href;
+            const shareText = `I just completed the 3-Question IQ Challenge and scored an estimated IQ of ${finalCalculatedIQ} (${tier}) in ${elapsedSeconds}s! Try it here: ${pageUrl}`;
 
             const textArea = document.createElement("textarea");
             textArea.value = shareText;
