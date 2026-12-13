@@ -6,11 +6,11 @@
     <title>3-Question IQ Challenge</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Inter Font -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Inter & Regional Fonts (Devanagari & Bengali support) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
         body {
-            font-family: 'Inter', sans-serif;
+            font-family: 'Inter', 'Noto Sans Devanagari', 'Noto Sans Bengali', sans-serif;
             background: radial-gradient(circle at top left, #1e1b4b, #0f172a 60%, #020617);
             min-height: 100vh;
             color: #f8fafc;
@@ -21,15 +21,15 @@
             -webkit-backdrop-filter: blur(16px);
             border: 1px solid rgba(255, 255, 255, 0.1);
         }
-        .option-btn {
+        .option-btn, .lang-btn {
             transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
         }
-        .option-btn:hover:not(:disabled) {
+        .option-btn:hover:not(:disabled), .lang-btn:hover {
             transform: translateY(-2px);
             border-color: #818cf8;
             background: rgba(99, 102, 241, 0.15);
         }
-        .option-btn:active:not(:disabled) {
+        .option-btn:active:not(:disabled), .lang-btn:active {
             transform: translateY(0);
         }
         @keyframes fadeIn {
@@ -67,34 +67,59 @@
             </div>
 
             <div class="space-y-3">
-                <span class="inline-block px-3 py-1 text-xs font-semibold tracking-wider uppercase rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+                <span id="ui-badge" class="inline-block px-3 py-1 text-xs font-semibold tracking-wider uppercase rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
                     Rapid Cognitive Assessment
                 </span>
-                <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+                <h1 id="ui-title" class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
                     3-Question IQ Test
                 </h1>
-                <p class="text-slate-300 text-base sm:text-lg max-w-md mx-auto leading-relaxed">
+                <p id="ui-subtitle" class="text-slate-300 text-base sm:text-lg max-w-md mx-auto leading-relaxed">
                     Answer 3 carefully crafted logic, pattern, and deductive reasoning questions. Your IQ level will remain locked until all 3 questions are completed.
                 </p>
             </div>
 
-            <div class="grid grid-cols-3 gap-3 pt-2 text-center">
-                <div class="p-3 rounded-2xl bg-slate-800/60 border border-slate-700/50">
-                    <div class="text-xl font-bold text-indigo-400">3</div>
-                    <div class="text-xs text-slate-400">Questions</div>
-                </div>
-                <div class="p-3 rounded-2xl bg-slate-800/60 border border-slate-700/50">
-                    <div class="text-xl font-bold text-emerald-400">Speed</div>
-                    <div class="text-xs text-slate-400">Bonus Tracked</div>
-                </div>
-                <div class="p-3 rounded-2xl bg-slate-800/60 border border-slate-700/50">
-                    <div class="text-xl font-bold text-amber-400">IQ</div>
-                    <div class="text-xs text-slate-400">Instant Score</div>
+            <!-- Language Selection (4 Options: English, Hindi, Bengali, Bhojpuri) -->
+            <div class="space-y-2.5 text-left">
+                <label id="ui-lang-label" class="block text-xs font-semibold uppercase tracking-wider text-indigo-300 text-center">
+                    Choose Your Language / भाषा चुनें
+                </label>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                    <button type="button" onclick="setLanguage('en')" id="lang-en" class="lang-btn p-3 rounded-2xl border border-indigo-500 bg-indigo-500/20 ring-2 ring-indigo-500/40 text-center cursor-pointer">
+                        <div class="text-sm font-bold text-white">English</div>
+                        <div class="text-[11px] text-indigo-300">Standard</div>
+                    </button>
+                    <button type="button" onclick="setLanguage('hi')" id="lang-hi" class="lang-btn p-3 rounded-2xl border border-slate-700/80 bg-slate-800/70 text-center cursor-pointer">
+                        <div class="text-sm font-bold text-white">हिन्दी</div>
+                        <div class="text-[11px] text-slate-400">Hindi</div>
+                    </button>
+                    <button type="button" onclick="setLanguage('bn')" id="lang-bn" class="lang-btn p-3 rounded-2xl border border-slate-700/80 bg-slate-800/70 text-center cursor-pointer">
+                        <div class="text-sm font-bold text-white">বাংলা</div>
+                        <div class="text-[11px] text-slate-400">Bengali</div>
+                    </button>
+                    <button type="button" onclick="setLanguage('bho')" id="lang-bho" class="lang-btn p-3 rounded-2xl border border-slate-700/80 bg-slate-800/70 text-center cursor-pointer">
+                        <div class="text-sm font-bold text-white">भोजपुरी</div>
+                        <div class="text-[11px] text-slate-400">Bhojpuri</div>
+                    </button>
                 </div>
             </div>
 
-            <div class="pt-4">
-                <button type="button" onclick="startQuiz()" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-lg shadow-lg shadow-indigo-600/30 transition-all cursor-pointer">
+            <div class="grid grid-cols-3 gap-3 pt-1 text-center">
+                <div class="p-3 rounded-2xl bg-slate-800/60 border border-slate-700/50">
+                    <div class="text-xl font-bold text-indigo-400">3</div>
+                    <div id="ui-stat-1" class="text-xs text-slate-400">Questions</div>
+                </div>
+                <div class="p-3 rounded-2xl bg-slate-800/60 border border-slate-700/50">
+                    <div id="ui-stat-2-val" class="text-xl font-bold text-emerald-400">Speed</div>
+                    <div id="ui-stat-2" class="text-xs text-slate-400">Bonus Tracked</div>
+                </div>
+                <div class="p-3 rounded-2xl bg-slate-800/60 border border-slate-700/50">
+                    <div class="text-xl font-bold text-amber-400">IQ</div>
+                    <div id="ui-stat-3" class="text-xs text-slate-400">Instant Score</div>
+                </div>
+            </div>
+
+            <div class="pt-2">
+                <button type="button" id="ui-start-btn" onclick="startQuiz()" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-lg shadow-lg shadow-indigo-600/30 transition-all cursor-pointer">
                     Start the Challenge
                 </button>
             </div>
@@ -108,7 +133,7 @@
                     <span id="question-counter" class="font-semibold text-indigo-300">Question 1 of 3</span>
                     <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-800 text-slate-400 text-xs border border-slate-700">
                         <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                        IQ Score Locked
+                        <span id="ui-locked-badge">IQ Score Locked</span>
                     </span>
                 </div>
                 <!-- Progress Bar -->
@@ -142,38 +167,30 @@
         </section>
 
         <!-- SCREEN 3: Results Screen (Unlocked after all 3 questions) -->
-        <section id="result-screen" class="hidden text-center space-y-6 animate-fade-in">
+        <section id="result-screen" class="hidden text-center space-y-5 animate-fade-in">
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-xs font-semibold uppercase tracking-wider">
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>
-                3/3 Questions Completed — IQ Unlocked
+                <span id="ui-unlocked-badge">3/3 Questions Completed — IQ Unlocked</span>
             </div>
 
             <!-- Score Display Circle -->
             <div class="relative w-44 h-44 mx-auto flex flex-col items-center justify-center rounded-full bg-gradient-to-b from-indigo-500/20 to-purple-600/20 border-2 border-indigo-400/50 shadow-xl shadow-indigo-500/20">
-                <span class="text-xs uppercase tracking-widest text-indigo-300 font-semibold">Estimated IQ</span>
+                <span id="ui-est-iq-label" class="text-xs uppercase tracking-widest text-indigo-300 font-semibold">Estimated IQ</span>
                 <span id="iq-score-value" class="text-5xl font-extrabold text-white mt-1">125</span>
                 <span id="iq-percentile" class="text-xs text-slate-300 mt-1">Top 5%</span>
             </div>
 
-            <div class="space-y-2">
-                <h2 id="iq-tier-title" class="text-2xl font-bold text-white">Superior Intelligence</h2>
-                <p id="iq-description" class="text-slate-300 text-sm sm:text-base max-w-md mx-auto leading-relaxed">
-                    You demonstrated strong deductive reasoning and pattern recognition across all three challenges.
-                </p>
-            </div>
-
-            <!-- Breakdown of the 3 Questions -->
-            <div class="text-left bg-slate-900/60 rounded-2xl p-4 border border-slate-800 space-y-3">
-                <div class="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-slate-400">
-                    <span>Answer Breakdown</span>
-                    <span id="final-stats">3/3 Correct • 18s</span>
-                </div>
-                <div id="review-list" class="space-y-2.5 text-sm">
-                    <!-- Review items injected here -->
+            <!-- Highlighted Number of Correct Answers Badge -->
+            <div>
+                <div class="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-2xl bg-gradient-to-r from-emerald-500/25 via-teal-500/25 to-emerald-500/25 border-2 border-emerald-400/60 shadow-lg shadow-emerald-500/20">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span id="highlighted-correct-count" class="text-base sm:text-lg font-extrabold text-emerald-300 tracking-wide">
+                        3 out of 3 Correct Answers!
+                    </span>
                 </div>
             </div>
 
-            <!-- Featured Store Advertisement Card (AnvikaE on Meesho) -->
+            <!-- Featured Store Advertisement Card (Placed between Correct Answer & Description) -->
             <div class="text-left p-4 rounded-2xl bg-gradient-to-r from-pink-500/15 via-purple-500/15 to-indigo-500/15 border border-pink-400/35 space-y-3">
                 <div class="flex items-center justify-between">
                     <span class="text-xs font-bold uppercase tracking-wider text-pink-300">Shop Our Featured Collection</span>
@@ -189,16 +206,35 @@
                 </div>
             </div>
 
+            <!-- IQ Tier Title & Description -->
+            <div class="space-y-2">
+                <h2 id="iq-tier-title" class="text-2xl font-bold text-white">Superior Intelligence</h2>
+                <p id="iq-description" class="text-slate-300 text-sm sm:text-base max-w-md mx-auto leading-relaxed">
+                    You demonstrated strong deductive reasoning and pattern recognition across all three challenges.
+                </p>
+            </div>
+
+            <!-- Breakdown of the 3 Questions -->
+            <div class="text-left bg-slate-900/60 rounded-2xl p-4 border border-slate-800 space-y-3">
+                <div class="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-slate-400">
+                    <span id="ui-breakdown-title">Answer Breakdown</span>
+                    <span id="final-stats" class="text-emerald-300 font-bold">3/3 Correct • 18s</span>
+                </div>
+                <div id="review-list" class="space-y-2.5 text-sm">
+                    <!-- Review items injected here -->
+                </div>
+            </div>
+
             <!-- Action Buttons -->
             <div class="space-y-3 pt-2">
                 <button type="button" onclick="shareOnWhatsApp()" class="w-full px-5 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm shadow-lg shadow-emerald-600/25 transition-all cursor-pointer flex items-center justify-center gap-2">
-                    <span>Challenge a Friend on WhatsApp</span>
+                    <span id="ui-whatsapp-btn">Challenge a Friend on WhatsApp</span>
                 </button>
                 <div class="flex flex-col sm:flex-row gap-3">
                     <button type="button" onclick="copyResult()" id="copy-btn" class="flex-1 px-5 py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-sm border border-slate-700 transition-all cursor-pointer">
                         Copy IQ Result
                     </button>
-                    <button type="button" onclick="startQuiz()" class="flex-1 px-5 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm shadow-lg shadow-indigo-600/25 transition-all cursor-pointer">
+                    <button type="button" id="ui-retake-btn" onclick="startQuiz()" class="flex-1 px-5 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm shadow-lg shadow-indigo-600/25 transition-all cursor-pointer">
                         Retake with New Questions
                     </button>
                 </div>
@@ -208,72 +244,321 @@
     </main>
 
     <script>
-        // Curated Question Bank (Logic, Pattern, Numerical & Deductive Reasoning)
-        const questionBank = [
-            {
-                category: "Numerical Pattern",
-                question: "Which number completes the sequence: 2, 6, 12, 20, 30, ___?",
-                options: ["38", "40", "42", "44"],
-                correctIndex: 2,
-                explanation: "The differences increase by 2 each step (+4, +6, +8, +10, +12). 30 + 12 = 42."
+        // Selected Language State ('en' = English, 'hi' = Hindi, 'bn' = Bengali, 'bho' = Bhojpuri)
+        let currentLang = 'en';
+
+        // Localized UI Strings
+        const uiTranslations = {
+            en: {
+                badge: "Rapid Cognitive Assessment",
+                title: "3-Question IQ Test",
+                subtitle: "Answer 3 carefully crafted logic, pattern, and deductive reasoning questions. Your IQ level will remain locked until all 3 questions are completed.",
+                stat1: "Questions",
+                stat2Val: "Speed",
+                stat2: "Bonus Tracked",
+                stat3: "Instant Score",
+                startBtn: "Start the Challenge",
+                qCounter: (n) => `Question ${n} of 3`,
+                lockedBadge: "IQ Score Locked",
+                timeLabel: (s) => `Time: ${s}s`,
+                nextBtn: "Next Question →",
+                unlockBtn: "Unlock My IQ Level →",
+                unlockedBadge: "3/3 Questions Completed — IQ Unlocked",
+                estIqLabel: "Estimated IQ",
+                correctHighlight: (c) => `${c} out of 3 Correct Answers!`,
+                breakdownTitle: "Answer Breakdown",
+                correctTag: "Correct",
+                missedTag: "Missed",
+                yourAns: "Your answer:",
+                rightAns: "Correct:",
+                whatsappBtn: "Challenge a Friend on WhatsApp",
+                copyBtn: "Copy IQ Result",
+                copiedBtn: "Copied to Clipboard!",
+                retakeBtn: "Retake with New Questions"
             },
-            {
-                category: "Deductive Logic",
-                question: "If all Bloops are Razzies and all Razzies are Lazzies, then all Bloops are definitely Lazzies.",
-                options: ["True", "False", "Cannot be determined", "Only on weekdays"],
-                correctIndex: 0,
-                explanation: "By transitive logic (A → B and B → C), every Bloop must also be a Lazzie."
+            hi: {
+                badge: "त्वरित बुद्धि परीक्षण",
+                title: "3-सवालों वाला IQ टेस्ट",
+                subtitle: "3 आसान और मज़ेदार दिमागी सवालों के जवाब दें। आपका IQ लेवल तीनों सवाल पूरे होने के बाद ही खुलेगा।",
+                stat1: "सवाल",
+                stat2Val: "स्पीड",
+                stat2: "बोनस स्कोर",
+                stat3: "तुरंत रिजल्ट",
+                startBtn: "टेस्ट शुरू करें",
+                qCounter: (n) => `सवाल ${n} / 3`,
+                lockedBadge: "IQ स्कोर लॉक है",
+                timeLabel: (s) => `समय: ${s} सेकंड`,
+                nextBtn: "अगला सवाल →",
+                unlockBtn: "मेरा IQ लेवल देखें →",
+                unlockedBadge: "3/3 सवाल पूरे — IQ अनलॉक हुआ",
+                estIqLabel: "अनुमानित IQ",
+                correctHighlight: (c) => `3 में से ${c} सही जवाब!`,
+                breakdownTitle: "जवाबों का विवरण",
+                correctTag: "सही",
+                missedTag: "गलत",
+                yourAns: "आपका जवाब:",
+                rightAns: "सही जवाब:",
+                whatsappBtn: "WhatsApp पर दोस्त को चुनौती दें",
+                copyBtn: "IQ रिजल्ट कॉपी करें",
+                copiedBtn: "कॉपी हो गया!",
+                retakeBtn: "नए सवालों के साथ फिर खेलें"
             },
-            {
-                category: "Mathematical Reasoning",
-                question: "A bat and a ball cost $1.10 in total. The bat costs $1.00 more than the ball. How much does the ball cost?",
-                options: ["$0.10", "$0.05", "$0.01", "$0.15"],
-                correctIndex: 1,
-                explanation: "If the ball is $0.05, the bat ($1.00 more) is $1.05. Total = $1.10."
+            bn: {
+                badge: "দ্রুত বুদ্ধিমত্তা পরীক্ষা",
+                title: "৩-প্রশ্নের IQ টেস্ট",
+                subtitle: "৩টি সহজ ও মজার বুদ্ধির প্রশ্নের উত্তর দিন। ৩টি প্রশ্ন শেষ হলেই আপনার IQ লেভেল দেখা যাবে।",
+                stat1: "প্রশ্ন",
+                stat2Val: "গতি",
+                stat2: "বোনাস পয়েন্ট",
+                stat3: "তাৎক্ষণিক ফল",
+                startBtn: "কুইজ শুরু করুন",
+                qCounter: (n) => `প্রশ্ন ${n} / ৩`,
+                lockedBadge: "IQ স্কোর লক করা আছে",
+                timeLabel: (s) => `সময়: ${s} সেকেন্ড`,
+                nextBtn: "পরবর্তী প্রশ্ন →",
+                unlockBtn: "আমার IQ লেভেল দেখুন →",
+                unlockedBadge: "৩/৩ প্রশ্ন সম্পন্ন — IQ আনলক হয়েছে",
+                estIqLabel: "সম্ভাব্য IQ",
+                correctHighlight: (c) => `৩টির মধ্যে ${c}টি সঠিক উত্তর!`,
+                breakdownTitle: "উত্তরের বিবরণ",
+                correctTag: "সঠিক",
+                missedTag: "ভুল",
+                yourAns: "আপনার উত্তর:",
+                rightAns: "সঠিক উত্তর:",
+                whatsappBtn: "WhatsApp-এ বন্ধুকে চ্যালেঞ্জ করুন",
+                copyBtn: "IQ রেজাল্ট কপি করুন",
+                copiedBtn: "কপি হয়েছে!",
+                retakeBtn: "নতুন প্রশ্ন নিয়ে আবার খেলুন"
             },
-            {
-                category: "Sequence & Ratio",
-                question: "If it takes 5 machines 5 minutes to make 5 widgets, how long would it take 100 machines to make 100 widgets?",
-                options: ["100 minutes", "20 minutes", "5 minutes", "1 minute"],
-                correctIndex: 2,
-                explanation: "Each machine takes 5 minutes to make 1 widget, so 100 machines make 100 widgets in 5 minutes."
-            },
-            {
-                category: "Exponential Logic",
-                question: "In a lake, there is a patch of lily pads. Every day, the patch doubles in size. If it takes 48 days to cover the entire lake, how long does it take to cover half the lake?",
-                options: ["24 days", "47 days", "36 days", "46 days"],
-                correctIndex: 1,
-                explanation: "Since it doubles every day, the day before day 48 (day 47) it was half the full size."
-            },
-            {
-                category: "Verbal & Analytical",
-                question: "Which word does NOT belong with the others?",
-                options: ["Index", "Glossary", "Chapter", "Book"],
-                correctIndex: 3,
-                explanation: "Index, Glossary, and Chapter are all parts of a Book; Book is the whole object."
-            },
-            {
-                category: "Alphanumeric Pattern",
-                question: "Find the missing pair in the series: A1, C3, F6, J10, ___?",
-                options: ["N14", "O15", "M13", "P16"],
-                correctIndex: 1,
-                explanation: "The jumps increase by +2, +3, +4, +5. J (10) + 5 = O (15)."
-            },
-            {
-                category: "Spatial & Lateral Thinking",
-                question: "You overtake the person in 2nd place during a race. What position are you in now?",
-                options: ["1st place", "2nd place", "3rd place", "4th place"],
-                correctIndex: 1,
-                explanation: "Taking the spot of the person in 2nd place puts you into 2nd place."
-            },
-            {
-                category: "Number Matrix",
-                question: "Look at the pairs: (3 → 10), (4 → 17), (5 → 26). What follows (7 → ___)?",
-                options: ["37", "48", "50", "52"],
-                correctIndex: 2,
-                explanation: "The rule is n² + 1. For 7: 7² + 1 = 49 + 1 = 50."
+            bho: {
+                badge: "दिमागी जांच परीक्षा",
+                title: "3-सवाल वाला IQ टेस्ट",
+                subtitle: "3 गो आसान आ मजेदार दिमागी सवाल के जवाब दीं। तीनों सवाल पूरा भइला के बादे रउआ IQ लेवल खुली।",
+                stat1: "सवाल",
+                stat2Val: "तेज़ी",
+                stat2: "बोनस नंबर",
+                stat3: "तुरंत रिजल्ट",
+                startBtn: "खेल शुरू करीं",
+                qCounter: (n) => `सवाल ${n} / 3`,
+                lockedBadge: "IQ स्कोर बंद बा",
+                timeLabel: (s) => `समय: ${s} सेकंड`,
+                nextBtn: "अगिला सवाल →",
+                unlockBtn: "आपन IQ लेवल देखीं →",
+                unlockedBadge: "3/3 सवाल पूरा — IQ खुल गइल",
+                estIqLabel: "अनुमानित IQ",
+                correctHighlight: (c) => `3 में से ${c} गो सही जवाब!`,
+                breakdownTitle: "जवाब के पूरा जानकारी",
+                correctTag: "सही",
+                missedTag: "गलत",
+                yourAns: "राउर जवाब:",
+                rightAns: "सही जवाब:",
+                whatsappBtn: "WhatsApp पर दोस्त के चुनौती दीं",
+                copyBtn: "IQ रिजल्ट कॉपी करीं",
+                copiedBtn: "कॉपी हो गइल!",
+                retakeBtn: "नया सवाल के साथ फेर से खेलीं"
             }
-        ];
+        };
+
+        // Question Banks by Language (Standard difficulty for English, Easier & intuitive for Hindi, Bengali, Bhojpuri)
+        const questionBanks = {
+            en: [
+                {
+                    category: "Numerical Pattern",
+                    question: "Which number completes the sequence: 2, 6, 12, 20, 30, ___?",
+                    options: ["38", "40", "42", "44"],
+                    correctIndex: 2,
+                    explanation: "The differences increase by 2 each step (+4, +6, +8, +10, +12). 30 + 12 = 42."
+                },
+                {
+                    category: "Deductive Logic",
+                    question: "If all Bloops are Razzies and all Razzies are Lazzies, then all Bloops are definitely Lazzies.",
+                    options: ["True", "False", "Cannot be determined", "Only on weekdays"],
+                    correctIndex: 0,
+                    explanation: "By transitive logic (A → B and B → C), every Bloop must also be a Lazzie."
+                },
+                {
+                    category: "Mathematical Reasoning",
+                    question: "A bat and a ball cost $1.10 in total. The bat costs $1.00 more than the ball. How much does the ball cost?",
+                    options: ["$0.10", "$0.05", "$0.01", "$0.15"],
+                    correctIndex: 1,
+                    explanation: "If the ball is $0.05, the bat ($1.00 more) is $1.05. Total = $1.10."
+                },
+                {
+                    category: "Sequence & Ratio",
+                    question: "If it takes 5 machines 5 minutes to make 5 widgets, how long would it take 100 machines to make 100 widgets?",
+                    options: ["100 minutes", "20 minutes", "5 minutes", "1 minute"],
+                    correctIndex: 2,
+                    explanation: "Each machine takes 5 minutes to make 1 widget, so 100 machines make 100 widgets in 5 minutes."
+                },
+                {
+                    category: "Exponential Logic",
+                    question: "In a lake, there is a patch of lily pads. Every day, the patch doubles in size. If it takes 48 days to cover the entire lake, how long does it take to cover half the lake?",
+                    options: ["24 days", "47 days", "36 days", "46 days"],
+                    correctIndex: 1,
+                    explanation: "Since it doubles every day, the day before day 48 (day 47) it was half the full size."
+                },
+                {
+                    category: "Verbal & Analytical",
+                    question: "Which word does NOT belong with the others?",
+                    options: ["Index", "Glossary", "Chapter", "Book"],
+                    correctIndex: 3,
+                    explanation: "Index, Glossary, and Chapter are all parts of a Book; Book is the whole object."
+                },
+                {
+                    category: "Alphanumeric Pattern",
+                    question: "Find the missing pair in the series: A1, C3, F6, J10, ___?",
+                    options: ["N14", "O15", "M13", "P16"],
+                    correctIndex: 1,
+                    explanation: "The jumps increase by +2, +3, +4, +5. J (10) + 5 = O (15)."
+                },
+                {
+                    category: "Spatial & Lateral Thinking",
+                    question: "You overtake the person in 2nd place during a race. What position are you in now?",
+                    options: ["1st place", "2nd place", "3rd place", "4th place"],
+                    correctIndex: 1,
+                    explanation: "Taking the spot of the person in 2nd place puts you into 2nd place."
+                },
+                {
+                    category: "Number Matrix",
+                    question: "Look at the pairs: (3 → 10), (4 → 17), (5 → 26). What follows (7 → ___)?",
+                    options: ["37", "48", "50", "52"],
+                    correctIndex: 2,
+                    explanation: "The rule is n² + 1. For 7: 7² + 1 = 49 + 1 = 50."
+                }
+            ],
+            hi: [
+                {
+                    category: "संख्या श्रृंखला (Easy Pattern)",
+                    question: "अगली संख्या क्या होगी: 5, 10, 15, 20, ___?",
+                    options: ["22", "25", "30", "35"],
+                    correctIndex: 1,
+                    explanation: "हर बार 5 जुड़ रहा है (5, 10, 15, 20, 25)।"
+                },
+                {
+                    category: "आसान पहेली (Logic)",
+                    question: "एक टोकरी में 5 सेब हैं। आपने उनमें से 2 सेब ले लिए। अब आपके पास कितने सेब हैं?",
+                    options: ["3 सेब", "2 सेब", "5 सेब", "0 सेब"],
+                    correctIndex: 1,
+                    explanation: "क्योंकि आपने 2 सेब लिए हैं, इसलिए आपके पास 2 सेब ही होंगे!"
+                },
+                {
+                    category: "रिश्ता और तर्क (Reasoning)",
+                    question: "रोहन के पिता के 3 बेटे हैं: राम, श्याम और तीसरे बेटे का नाम क्या है?",
+                    options: ["मोहन", "रोहन", "सोहन", "राज"],
+                    correctIndex: 1,
+                    explanation: "सवाल में ही लिखा है 'रोहन के पिता के 3 बेटे हैं', इसलिए तीसरा बेटा खुद रोहन है।"
+                },
+                {
+                    category: "तेज़ दिमाग (Quick Thinking)",
+                    question: "दौड़ में अगर आप दूसरे नंबर वाले खिलाड़ी को पीछे छोड़ देते हैं, तो आप किस नंबर पर आ जाएंगे?",
+                    options: ["पहले नंबर पर", "दूसरे नंबर पर", "तीसरे नंबर पर", "चौथे नंबर पर"],
+                    correctIndex: 1,
+                    explanation: "दूसरे नंबर वाले की जगह लेने पर आप खुद दूसरे नंबर पर आ जाएंगे।"
+                },
+                {
+                    category: "अलग पहचानें (Odd One Out)",
+                    question: "इनमें से कौन-सा सबसे अलग है?",
+                    options: ["सेब", "केला", "आम", "आलू"],
+                    correctIndex: 3,
+                    explanation: "सेब, केला और आम फल हैं, जबकि आलू एक सब्ज़ी है।"
+                },
+                {
+                    category: "सामान्य ज्ञान व तर्क",
+                    question: "1 किलो रूई और 1 किलो लोहे में से कौन ज़्यादा भारी होगा?",
+                    options: ["1 किलो लोहा", "1 किलो रूई", "दोनों बराबर हैं", "पता नहीं"],
+                    correctIndex: 2,
+                    explanation: "दोनों का वज़न 1-1 किलो ही है, इसलिए दोनों बराबर हैं।"
+                }
+            ],
+            bn: [
+                {
+                    category: "সংখ্যার ধারা (Easy Pattern)",
+                    question: "পরের সংখ্যাটি কী হবে: ২, ৪, ৬, ৮, ___?",
+                    options: ["৯", "১০", "১২", "১৪"],
+                    correctIndex: 1,
+                    explanation: "প্রতিবার ২ করে যোগ হচ্ছে (২, ৪, ৬, ৮, ১০)।"
+                },
+                {
+                    category: "সহজ ধাঁধা (Logic)",
+                    question: "একটি ঝুড়িতে ৫টি আম আছে। আপনি সেখান থেকে ২টি আম নিলেন। এখন আপনার কাছে কয়টি আম আছে?",
+                    options: ["৩টি", "২টি", "৫টি", "১টি"],
+                    correctIndex: 1,
+                    explanation: "যেহেতু আপনি ২টি আম নিয়েছেন, তাই আপনার কাছে ২টি আমই থাকবে!"
+                },
+                {
+                    category: "বুদ্ধির প্রশ্ন (Reasoning)",
+                    question: "অমিতের বাবার ৩টি ছেলে: সুমিত, রমিত এবং তৃতীয় ছেলের নাম কী?",
+                    options: ["রাহুল", "অমিত", "সুমন", "বিজয়"],
+                    correctIndex: 1,
+                    explanation: "প্রশ্নেই বলা আছে 'অমিতের বাবার ৩টি ছেলে', তাই তৃতীয় ছেলেটি অমিত নিজেই।"
+                },
+                {
+                    category: "দ্রুত চিন্তা (Quick Thinking)",
+                    question: "দৌড় প্রতিযোগিতায় আপনি ২য় স্থানে থাকা ব্যক্তিকে টপকে গেলে আপনি কোন স্থানে থাকবেন?",
+                    options: ["১ম স্থানে", "২য় স্থানে", "৩য় স্থানে", "৪র্থ স্থানে"],
+                    correctIndex: 1,
+                    explanation: "২য় স্থানের ব্যক্তির জায়গা নিলে আপনি নিজেই ২য় স্থানে থাকবেন।"
+                },
+                {
+                    category: "অমিল খুঁজুন (Odd One Out)",
+                    question: "নিচের কোনটি অন্যগুলোর থেকে আলাদা?",
+                    options: ["আপেল", "কলা", "আম", "আলু"],
+                    correctIndex: 3,
+                    explanation: "আপেল, কলা ও আম হলো ফল, কিন্তু আলু একটি সবজি।"
+                },
+                {
+                    category: "সাধারণ যুক্তি (Logic)",
+                    question: "১ কেজি তুলো এবং ১ কেজি লোহার মধ্যে কোনটি বেশি ভারী?",
+                    options: ["১ কেজি লোহা", "১ কেজি তুলো", "দুটোই সমান", "বলা সম্ভব নয়"],
+                    correctIndex: 2,
+                    explanation: "দুটোরই ওজন ১ কেজি করে, তাই দুটোই সমান ভারী।"
+                }
+            ],
+            bho: [
+                {
+                    category: "गिनती के खेल (Easy Pattern)",
+                    question: "अगिला नंबर का होई: 10, 20, 30, 40, ___?",
+                    options: ["45", "50", "60", "55"],
+                    correctIndex: 1,
+                    explanation: "हर बेर 10 जुड़त जाता (10, 20, 30, 40, 50)।"
+                },
+                {
+                    category: "आसान बुझौवल (Logic)",
+                    question: "एगो टोकरी में 6 गो आम बा। रउआ ओह में से 2 गो आम ले लेनी। अब रउआ पास कय गो आम बा?",
+                    options: ["4 गो", "2 गो", "6 गो", "एगो ना"],
+                    correctIndex: 1,
+                    explanation: "जब रउआ 2 गो आम ले लेनी, त रउआ पास 2 गो आम नू रही!"
+                },
+                {
+                    category: "दिमागी सवाल (Reasoning)",
+                    question: "राजू के बाबूजी के 3 गो बेटा बाड़न: सोनू, मोनू आ तीसरा बेटा के नाम का ह?",
+                    options: ["गोलू", "राजू", "बबलू", "छोटू"],
+                    correctIndex: 1,
+                    explanation: "सवाल में लिखल बा 'राजू के बाबूजी के 3 गो बेटा', त तीसरा बेटा राजू खुद ह।"
+                },
+                {
+                    category: "तेज दिमाग (Quick Thinking)",
+                    question: "दौड़ में अगर रउआ दूसरा नंबर वाला आदमी के पीछे छोड़ देनी, त रउआ कवन नंबर पर आ जाइब?",
+                    options: ["पहिला नंबर पर", "दूसरा नंबर पर", "तीसरा नंबर पर", "चौथा नंबर पर"],
+                    correctIndex: 1,
+                    explanation: "दूसरा नंबर वाला के जगह लेला पर रउआ खुद दूसरा नंबर पर आ जाइब।"
+                },
+                {
+                    category: "अलग छाँटीं (Odd One Out)",
+                    question: "एह में से कवन सबसे अलग बा?",
+                    options: ["सेब", "केला", "आम", "आलू"],
+                    correctIndex: 3,
+                    explanation: "सेब, केला आ आम फल ह, बाकिर आलू तरकारी (सब्जी) ह।"
+                },
+                {
+                    category: "असली तर्क (Logic)",
+                    question: "1 किलो रुई आ 1 किलो लोहा में से कवन जादे भारी होई?",
+                    options: ["1 किलो लोहा", "1 किलो रुई", "दूनो बराबर बा", "पता नइखे"],
+                    correctIndex: 2,
+                    explanation: "दूनो के वजन 1-1 किलो बा, एह से दूनो बराबर भारी होई।"
+                }
+            ]
+        };
 
         // Application State
         let activeQuestions = [];
@@ -298,22 +583,62 @@
         const timerDisplay = document.getElementById('timer-display');
 
         /**
-         * Shuffles an array and returns the first 3 items.
+         * Updates the active language and refreshes welcome screen labels.
+         */
+        function setLanguage(lang) {
+            currentLang = lang;
+            const t = uiTranslations[lang];
+
+            // Update button active styles
+            ['en', 'hi', 'bn', 'bho'].forEach((code) => {
+                const btn = document.getElementById(`lang-${code}`);
+                const sub = btn.querySelector('div:last-child');
+                if (code === lang) {
+                    btn.classList.remove('border-slate-700/80', 'bg-slate-800/70');
+                    btn.classList.add('border-indigo-500', 'bg-indigo-500/20', 'ring-2', 'ring-indigo-500/40');
+                    sub.classList.remove('text-slate-400');
+                    sub.classList.add('text-indigo-300');
+                } else {
+                    btn.classList.remove('border-indigo-500', 'bg-indigo-500/20', 'ring-2', 'ring-indigo-500/40');
+                    btn.classList.add('border-slate-700/80', 'bg-slate-800/70');
+                    sub.classList.remove('text-indigo-300');
+                    sub.classList.add('text-slate-400');
+                }
+            });
+
+            // Update Welcome Screen Text
+            document.getElementById('ui-badge').textContent = t.badge;
+            document.getElementById('ui-title').textContent = t.title;
+            document.getElementById('ui-subtitle').textContent = t.subtitle;
+            document.getElementById('ui-stat-1').textContent = t.stat1;
+            document.getElementById('ui-stat-2-val').textContent = t.stat2Val;
+            document.getElementById('ui-stat-2').textContent = t.stat2;
+            document.getElementById('ui-stat-3').textContent = t.stat3;
+            document.getElementById('ui-start-btn').textContent = t.startBtn;
+        }
+
+        /**
+         * Shuffles the chosen language's question bank and returns 3 questions.
          */
         function getThreeRandomQuestions() {
-            const shuffled = [...questionBank].sort(() => Math.random() - 0.5);
+            const bank = questionBanks[currentLang] || questionBanks.en;
+            const shuffled = [...bank].sort(() => Math.random() - 0.5);
             return shuffled.slice(0, 3);
         }
 
         /**
-         * Initializes or restarts the 3-question quiz.
+         * Initializes or restarts the 3-question quiz in the selected language.
          */
         function startQuiz() {
+            const t = uiTranslations[currentLang];
             activeQuestions = getThreeRandomQuestions();
             currentIndex = 0;
             userAnswers = [];
             selectedOption = null;
             elapsedSeconds = 0;
+
+            // Update quiz static labels
+            document.getElementById('ui-locked-badge').textContent = t.lockedBadge;
 
             // Reset UI Views
             welcomeScreen.classList.add('hidden');
@@ -323,10 +648,10 @@
             // Start Timer
             clearInterval(timerInterval);
             startTime = Date.now();
-            timerDisplay.textContent = `Time: 0s`;
+            timerDisplay.textContent = t.timeLabel(0);
             timerInterval = setInterval(() => {
                 elapsedSeconds = Math.floor((Date.now() - startTime) / 1000);
-                timerDisplay.textContent = `Time: ${elapsedSeconds}s`;
+                timerDisplay.textContent = t.timeLabel(elapsedSeconds);
             }, 1000);
 
             renderQuestion();
@@ -336,15 +661,16 @@
          * Renders the current question (1 of 3, 2 of 3, or 3 of 3).
          */
         function renderQuestion() {
+            const t = uiTranslations[currentLang];
             const q = activeQuestions[currentIndex];
             selectedOption = null;
             nextBtn.disabled = true;
 
             // Update Progress Indicators
             const qNum = currentIndex + 1;
-            questionCounter.textContent = `Question ${qNum} of 3`;
+            questionCounter.textContent = t.qCounter(qNum);
             progressBar.style.width = `${(qNum / 3) * 100}%`;
-            nextBtn.textContent = qNum === 3 ? "Unlock My IQ Level →" : "Next Question →";
+            nextBtn.textContent = qNum === 3 ? t.unlockBtn : t.nextBtn;
 
             // Animate container
             const qContainer = document.getElementById('question-container');
@@ -419,6 +745,7 @@
          * Calculates IQ level based on accuracy across the 3 questions + response speed.
          */
         function showFinalIQResult() {
+            const t = uiTranslations[currentLang];
             quizScreen.classList.add('hidden');
             resultScreen.classList.remove('hidden');
 
@@ -443,33 +770,30 @@
 
             finalCalculatedIQ = baseIQ + speedBonus;
 
-            let tierTitle = "";
-            let percentile = "";
-            let description = "";
+            // Localized Tier Title & Description
+            const tierData = getLocalizedTierInfo(finalCalculatedIQ, currentLang);
 
-            if (finalCalculatedIQ >= 135) {
-                tierTitle = "Exceptionally Gifted";
-                percentile = "Top 1% • Mensa Range";
-                description = "Outstanding! You solved all 3 cognitive puzzles rapidly with razor-sharp deductive accuracy.";
-            } else if (finalCalculatedIQ >= 120) {
-                tierTitle = "Superior Intelligence";
-                percentile = "Top 8%";
-                description = "Impressive performance. Your pattern recognition and analytical reasoning are well above average.";
-            } else if (finalCalculatedIQ >= 105) {
-                tierTitle = "Above Average";
-                percentile = "Top 30%";
-                description = "Solid cognitive score. You handled multi-step logic cleanly and showed strong problem-solving instincts.";
-            } else {
-                tierTitle = "Average Cognitive Range";
-                percentile = "50th Percentile";
-                description = "A solid baseline! Logic puzzles often rely on spotting tricky wording—try another 3-question set to sharpen your score.";
-            }
-
+            // Populate Result Labels
+            document.getElementById('ui-unlocked-badge').textContent = t.unlockedBadge;
+            document.getElementById('ui-est-iq-label').textContent = t.estIqLabel;
             document.getElementById('iq-score-value').textContent = finalCalculatedIQ;
-            document.getElementById('iq-percentile').textContent = percentile;
-            document.getElementById('iq-tier-title').textContent = tierTitle;
-            document.getElementById('iq-description').textContent = description;
-            document.getElementById('final-stats').textContent = `${correctCount}/3 Correct • ${elapsedSeconds}s`;
+            document.getElementById('iq-percentile').textContent = tierData.percentile;
+
+            // Highlighted Correct Answer Count
+            document.getElementById('highlighted-correct-count').textContent = t.correctHighlight(correctCount);
+
+            // IQ Tier Title & Description (Appears after the Ad card)
+            document.getElementById('iq-tier-title').textContent = tierData.title;
+            document.getElementById('iq-description').textContent = tierData.description;
+
+            // Breakdown Header & Stats
+            document.getElementById('ui-breakdown-title').textContent = t.breakdownTitle;
+            document.getElementById('final-stats').textContent = `${correctCount}/3 ${t.correctTag} • ${elapsedSeconds}s`;
+
+            // Action Button Labels
+            document.getElementById('ui-whatsapp-btn').textContent = t.whatsappBtn;
+            document.getElementById('copy-btn').textContent = t.copyBtn;
+            document.getElementById('ui-retake-btn').textContent = t.retakeBtn;
 
             const reviewList = document.getElementById('review-list');
             reviewList.innerHTML = '';
@@ -485,17 +809,68 @@
                     <div class="flex items-start justify-between gap-2">
                         <span class="font-semibold text-slate-200">Q${idx + 1}: ${q.category}</span>
                         <span class="text-xs font-bold px-2 py-0.5 rounded ${isCorrect ? 'bg-emerald-500/20 text-emerald-300' : 'bg-rose-500/20 text-rose-300'}">
-                            ${isCorrect ? 'Correct' : 'Missed'}
+                            ${isCorrect ? t.correctTag : t.missedTag}
                         </span>
                     </div>
                     <p class="text-xs text-slate-300 mt-1">
-                        Your answer: <span class="font-semibold text-white">${userChoiceText}</span>
-                        ${!isCorrect ? ` • Correct: <span class="font-semibold text-emerald-300">${correctChoiceText}</span>` : ''}
+                        ${t.yourAns} <span class="font-semibold text-white">${userChoiceText}</span>
+                        ${!isCorrect ? ` • ${t.rightAns} <span class="font-semibold text-emerald-300">${correctChoiceText}</span>` : ''}
                     </p>
                     <p class="text-xs text-slate-400 mt-1">${q.explanation}</p>
                 `;
                 reviewList.appendChild(item);
             });
+        }
+
+        /**
+         * Returns localized IQ tier title, percentile, and description.
+         */
+        function getLocalizedTierInfo(iq, lang) {
+            if (lang === 'hi') {
+                if (iq >= 135) return { title: "असाधारण प्रतिभाशाली (Gifted)", percentile: "शीर्ष 1%", description: "शानदार! आपने तीनों दिमागी पहेलियों को बहुत तेज़ी और सटीकता से हल किया।" };
+                if (iq >= 120) return { title: "उच्च बुद्धिमत्ता (Superior)", percentile: "शीर्ष 8%", description: "बहुत बढ़िया प्रदर्शन! आपकी तर्क शक्ति और समझ औसत से काफी ऊपर है।" };
+                if (iq >= 105) return { title: "औसत से बेहतर (Above Average)", percentile: "शीर्ष 30%", description: "अच्छा स्कोर! आपने सवालों को ध्यान से समझा और बढ़िया सूझबूझ दिखाई।" };
+                return { title: "सामान्य बुद्धि स्तर (Average)", percentile: "50वां पर्सेंटाइल", description: "अच्छी शुरुआत! नए सवालों के साथ फिर से कोशिश करें और अपना स्कोर बढ़ाएं।" };
+            }
+            if (lang === 'bn') {
+                if (iq >= 135) return { title: "অসাধারণ মেধাবী (Gifted)", percentile: "শীর্ষ ১%", description: "অসাধারণ! আপনি তিনটি বুদ্ধির প্রশ্নই খুব দ্রুত এবং নির্ভুলভাবে সমাধান করেছেন।" };
+                if (iq >= 120) return { title: "উচ্চ বুদ্ধিমত্তা (Superior)", percentile: "শীর্ষ ৮%", description: "দারুণ পারফরম্যান্স! আপনার যুক্তি ও বিশ্লেষণ ক্ষমতা সাধারণের চেয়ে অনেক উপরে।" };
+                if (iq >= 105) return { title: "গড়ের চেয়ে ভালো (Above Average)", percentile: "শীর্ষ ৩০%", description: "ভালো স্কোর! আপনি বেশ বিচক্ষণতার সাথে প্রশ্নগুলোর উত্তর দিয়েছেন।" };
+                return { title: "সাধারণ বুদ্ধিমত্তা (Average)", percentile: "৫০তম পার্সেন্টাইল", description: "ভালো চেষ্টা! নতুন প্রশ্ন নিয়ে আবার খেলুন এবং আপনার স্কোর আরও বাড়ান।" };
+            }
+            if (lang === 'bho') {
+                if (iq >= 135) return { title: "गजब के तेज दिमाग (Gifted)", percentile: "टॉप 1%", description: "वाह! रउआ तीनों दिमागी सवाल बहुते तेजी आ सही-सही हल कर देनी।" };
+                if (iq >= 120) return { title: "बहुते बढ़िया बुद्धि (Superior)", percentile: "टॉप 8%", description: "शानदार! राउर समझ आ दिमागी ताकत आम लोगन से बहुते आगे बा।" };
+                if (iq >= 105) return { title: "बढ़िया दिमाग (Above Average)", percentile: "टॉप 30%", description: "बढ़िया स्कोर बा! रउआ सूझबूझ से सवाल के सही जवाब देनी।" };
+                return { title: "सामान्य बुद्धि (Average)", percentile: "50% स्तर", description: "बढ़िया कोशिश! नया सवाल के साथ फेर से खेलीं आ आपन नंबर बढ़ाईं।" };
+            }
+
+            // Default English
+            if (iq >= 135) {
+                return {
+                    title: "Exceptionally Gifted",
+                    percentile: "Top 1% • Mensa Range",
+                    description: "Outstanding! You solved all 3 cognitive puzzles rapidly with razor-sharp deductive accuracy."
+                };
+            } else if (iq >= 120) {
+                return {
+                    title: "Superior Intelligence",
+                    percentile: "Top 8%",
+                    description: "Impressive performance. Your pattern recognition and analytical reasoning are well above average."
+                };
+            } else if (iq >= 105) {
+                return {
+                    title: "Above Average",
+                    percentile: "Top 30%",
+                    description: "Solid cognitive score. You handled multi-step logic cleanly and showed strong problem-solving instincts."
+                };
+            } else {
+                return {
+                    title: "Average Cognitive Range",
+                    percentile: "50th Percentile",
+                    description: "A solid baseline! Logic puzzles often rely on spotting tricky wording—try another 3-question set to sharpen your score."
+                };
+            }
         }
 
         /**
@@ -513,6 +888,7 @@
          * Copies the final IQ result to clipboard using execCommand fallback for iframe compatibility.
          */
         function copyResult() {
+            const t = uiTranslations[currentLang];
             const tier = document.getElementById('iq-tier-title').textContent;
             const pageUrl = window.location.href;
             const shareText = `I just completed the 3-Question IQ Challenge and scored an estimated IQ of ${finalCalculatedIQ} (${tier}) in ${elapsedSeconds}s! Try it here: ${pageUrl}`;
@@ -527,11 +903,10 @@
             try {
                 document.execCommand('copy');
                 const copyBtn = document.getElementById('copy-btn');
-                const originalText = copyBtn.textContent;
-                copyBtn.textContent = "Copied to Clipboard!";
+                copyBtn.textContent = t.copiedBtn;
                 copyBtn.classList.add('border-emerald-500', 'text-emerald-300');
                 setTimeout(() => {
-                    copyBtn.textContent = originalText;
+                    copyBtn.textContent = t.copyBtn;
                     copyBtn.classList.remove('border-emerald-500', 'text-emerald-300');
                 }, 2000);
             } catch (err) {
