@@ -166,6 +166,40 @@
             </div>
         </section>
 
+        <!-- SCREEN 2.5: Bonus Pre-Result Question Screen (Localized Yes/No) -->
+        <section id="bonus-screen" class="hidden text-center space-y-6 animate-fade-in">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-pink-500/20 text-pink-300 border border-pink-500/30 text-xs font-semibold uppercase tracking-wider">
+                <span id="ui-bonus-badge">Final Step Before Result</span>
+            </div>
+
+            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-pink-500/20 to-purple-500/20 border border-pink-400/30 text-pink-300 mx-auto flex items-center justify-center">
+                <!-- Shopping Bag / Sparkle SVG Icon -->
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/>
+                    <path d="M3 6h18"/>
+                    <path d="M16 10a4 4 0 0 1-8 0"/>
+                </svg>
+            </div>
+
+            <div class="space-y-3">
+                <h2 id="ui-bonus-question" class="text-xl sm:text-2xl font-bold text-white leading-snug max-w-md mx-auto">
+                    Have you heard of the exciting offers on Anvika store?
+                </h2>
+                <p id="ui-bonus-sub" class="text-xs sm:text-sm text-slate-400">
+                    Select an option below to immediately reveal your IQ score.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4 pt-2 max-w-sm mx-auto">
+                <button type="button" id="ui-bonus-yes" onclick="completeBonusStep(true)" class="option-btn py-4 px-6 rounded-2xl bg-emerald-600/20 hover:bg-emerald-600/35 border border-emerald-500/50 text-emerald-300 font-bold text-lg cursor-pointer">
+                    Yes
+                </button>
+                <button type="button" id="ui-bonus-no" onclick="completeBonusStep(false)" class="option-btn py-4 px-6 rounded-2xl bg-slate-800/80 hover:bg-indigo-600/25 border border-slate-600 text-slate-200 font-bold text-lg cursor-pointer">
+                    No
+                </button>
+            </div>
+        </section>
+
         <!-- SCREEN 3: Results Screen (Unlocked after all 3 questions) -->
         <section id="result-screen" class="hidden text-center space-y-5 animate-fade-in">
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-xs font-semibold uppercase tracking-wider">
@@ -274,7 +308,12 @@
                 whatsappBtn: "Challenge a Friend on WhatsApp",
                 copyBtn: "Copy IQ Result",
                 copiedBtn: "Copied to Clipboard!",
-                retakeBtn: "Retake with New Questions"
+                retakeBtn: "Retake with New Questions",
+                bonusBadge: "One Quick Question",
+                bonusQuestion: "Have you heard of the exciting offers on Anvika store?",
+                bonusSub: "Tap Yes or No to unlock your IQ score right away.",
+                bonusYes: "Yes",
+                bonusNo: "No"
             },
             hi: {
                 badge: "त्वरित बुद्धि परीक्षण",
@@ -301,7 +340,12 @@
                 whatsappBtn: "WhatsApp पर दोस्त को चुनौती दें",
                 copyBtn: "IQ रिजल्ट कॉपी करें",
                 copiedBtn: "कॉपी हो गया!",
-                retakeBtn: "नए सवालों के साथ फिर खेलें"
+                retakeBtn: "नए सवालों के साथ फिर खेलें",
+                bonusBadge: "रिजल्ट से पहले एक छोटा सवाल",
+                bonusQuestion: "क्या आपने Anvika स्टोर के शानदार ऑफर्स के बारे में सुना है?",
+                bonusSub: "अपना IQ स्कोर देखने के लिए हाँ या नहीं चुनें।",
+                bonusYes: "हाँ (Yes)",
+                bonusNo: "नहीं (No)"
             },
             bn: {
                 badge: "দ্রুত বুদ্ধিমত্তা পরীক্ষা",
@@ -328,7 +372,12 @@
                 whatsappBtn: "WhatsApp-এ বন্ধুকে চ্যালেঞ্জ করুন",
                 copyBtn: "IQ রেজাল্ট কপি করুন",
                 copiedBtn: "কপি হয়েছে!",
-                retakeBtn: "নতুন প্রশ্ন নিয়ে আবার খেলুন"
+                retakeBtn: "নতুন প্রশ্ন নিয়ে আবার খেলুন",
+                bonusBadge: "রেজাল্টের আগে একটি ছোট প্রশ্ন",
+                bonusQuestion: "আপনি কি Anvika স্টোরের দারুণ অফারগুলো সম্পর্কে শুনেছেন?",
+                bonusSub: "আপনার IQ স্কোর দেখতে হ্যাঁ অথবা না বেছে নিন।",
+                bonusYes: "হ্যাঁ (Yes)",
+                bonusNo: "না (No)"
             },
             bho: {
                 badge: "दिमागी जांच परीक्षा",
@@ -355,7 +404,12 @@
                 whatsappBtn: "WhatsApp पर दोस्त के चुनौती दीं",
                 copyBtn: "IQ रिजल्ट कॉपी करीं",
                 copiedBtn: "कॉपी हो गइल!",
-                retakeBtn: "नया सवाल के साथ फेर से खेलीं"
+                retakeBtn: "नया सवाल के साथ फेर से खेलीं",
+                bonusBadge: "रिजल्ट से पहिले एगो छोट सवाल",
+                bonusQuestion: "का रउआ Anvika स्टोर के शानदार ऑफर के बारे में सुनले बानी?",
+                bonusSub: "आपन IQ स्कोर देखे खातिर हँ भा ना चुनीं।",
+                bonusYes: "हँ (Yes)",
+                bonusNo: "ना (No)"
             }
         };
 
@@ -573,6 +627,7 @@
         // DOM Elements
         const welcomeScreen = document.getElementById('welcome-screen');
         const quizScreen = document.getElementById('quiz-screen');
+        const bonusScreen = document.getElementById('bonus-screen');
         const resultScreen = document.getElementById('result-screen');
         const questionCounter = document.getElementById('question-counter');
         const progressBar = document.getElementById('progress-bar');
@@ -642,6 +697,7 @@
 
             // Reset UI Views
             welcomeScreen.classList.add('hidden');
+            bonusScreen.classList.add('hidden');
             resultScreen.classList.add('hidden');
             quizScreen.classList.remove('hidden');
 
@@ -658,7 +714,7 @@
         }
 
         /**
-         * Renders the current question (1 of 3, 2 of 3, or 3 of 3).
+         * Renders the current question (1 of 3, 2 of 3, or 3 of 3) in the selected language.
          */
         function renderQuestion() {
             const t = uiTranslations[currentLang];
@@ -725,7 +781,7 @@
         }
 
         /**
-         * Advances to the next question, or unlocks the final IQ result ONLY after question 3.
+         * Advances to the next question, or shows the localized Anvika store prompt after question 3.
          */
         function handleNext() {
             if (selectedOption === null) return;
@@ -737,8 +793,31 @@
                 renderQuestion();
             } else {
                 clearInterval(timerInterval);
-                showFinalIQResult();
+                showBonusQuestion();
             }
+        }
+
+        /**
+         * Displays the common localized Yes/No question before revealing the final IQ result.
+         */
+        function showBonusQuestion() {
+            const t = uiTranslations[currentLang];
+            quizScreen.classList.add('hidden');
+            bonusScreen.classList.remove('hidden');
+
+            document.getElementById('ui-bonus-badge').textContent = t.bonusBadge;
+            document.getElementById('ui-bonus-question').textContent = t.bonusQuestion;
+            document.getElementById('ui-bonus-sub').textContent = t.bonusSub;
+            document.getElementById('ui-bonus-yes').textContent = t.bonusYes;
+            document.getElementById('ui-bonus-no').textContent = t.bonusNo;
+        }
+
+        /**
+         * Proceeds from the Yes/No Anvika store question directly to the final IQ results screen.
+         */
+        function completeBonusStep(heardBefore) {
+            bonusScreen.classList.add('hidden');
+            showFinalIQResult();
         }
 
         /**
@@ -747,6 +826,7 @@
         function showFinalIQResult() {
             const t = uiTranslations[currentLang];
             quizScreen.classList.add('hidden');
+            bonusScreen.classList.add('hidden');
             resultScreen.classList.remove('hidden');
 
             let correctCount = 0;
